@@ -2,6 +2,12 @@
 
 Archon Team is an independent control plane for running [Archon](https://github.com/coleam00/Archon) workflows on team members' machines. It builds on the official Archon CLI as the local execution engine without modifying Archon source code.
 
+## Why Archon Team?
+
+Archon provides the local workflow execution engine, while Archon Team gives a team one place to manage workflows, start runs, monitor execution, and review artifacts across multiple machines.
+
+A shared control plane removes the need to coordinate runs on individual hosts or collect transcripts and artifacts manually. Workers claim runs over outbound connections, so execution hosts do not need inbound ports or direct access to the control-plane database. Source code and workflow execution remain on each worker, while the console provides centralized visibility into worker health, run status, detailed events, and historical workflow snapshots.
+
 ## Architecture
 
 ```text
