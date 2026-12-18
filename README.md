@@ -1,6 +1,6 @@
 # Archon Team
 
-Archon Team is an independent control plane for running Archon workflows on team members' machines. It uses the official Archon CLI as the local execution engine without modifying Archon source code.
+Archon Team is an independent control plane for running [Archon](https://github.com/coleam00/Archon) workflows on team members' machines. It builds on the official Archon CLI as the local execution engine without modifying Archon source code.
 
 ## Architecture
 
