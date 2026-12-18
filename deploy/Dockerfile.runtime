@@ -1,0 +1,7 @@
+FROM postgres:17
+COPY runtime/archon-team-server /usr/local/bin/archon-team-server
+COPY web-dist /web
+ENV BIND_ADDR=0.0.0.0:3200 ARTIFACT_DIR=/data/artifacts WEB_DIST=/web
+VOLUME ["/data"]
+EXPOSE 3200
+ENTRYPOINT ["archon-team-server"]

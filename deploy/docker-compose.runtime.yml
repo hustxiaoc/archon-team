@@ -1,0 +1,43 @@
+name: archon-team-platform
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: archon_team
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: archon_team
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archon_team -d archon_team"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    image: archon-team-control-plane:0.1.0
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://archon_team:${POSTGRES_PASSWORD}@postgres:5432/archon_team
+      BIND_ADDR: 0.0.0.0:3200
+      ARCHON_TEAM_API_TOKEN: ${ARCHON_TEAM_API_TOKEN}
+      ARCHON_TEAM_ENROLLMENT_TOKEN: ${ARCHON_TEAM_ENROLLMENT_TOKEN}
+      ARTIFACT_DIR: /data/artifacts
+      WEB_DIST: /web
+      RUST_LOG: info,tower_http=info
+    volumes:
+      - artifact-data:/data/artifacts
+    ports:
+      - "10.37.86.83:3200:3200"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  artifact-data:

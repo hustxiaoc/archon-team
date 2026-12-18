@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.995 0.001 80);
+  --foreground: oklch(0.24 0.003 80);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.003 80);
+  --primary: oklch(0.25 0.003 80);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.003 80);
+  --secondary-foreground: oklch(0.29 0.003 80);
+  --muted: oklch(0.955 0.003 80);
+  --muted-foreground: oklch(0.53 0.003 80);
+  --accent: oklch(0.925 0.003 80);
+  --accent-foreground: oklch(0.28 0.003 80);
+  --destructive: oklch(0.55 0.18 27);
+  --border: oklch(0.89 0.003 80);
+  --input: oklch(0.89 0.003 80);
+  --ring: oklch(0.48 0.003 80);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.18 0.003 80);
+  --foreground: oklch(0.93 0.003 80);
+  --card: oklch(0.225 0.003 80);
+  --card-foreground: oklch(0.93 0.003 80);
+  --primary: oklch(0.92 0.003 80);
+  --primary-foreground: oklch(0.24 0.003 80);
+  --secondary: oklch(0.27 0.003 80);
+  --secondary-foreground: oklch(0.92 0.003 80);
+  --muted: oklch(0.27 0.003 80);
+  --muted-foreground: oklch(0.68 0.003 80);
+  --accent: oklch(0.32 0.003 80);
+  --accent-foreground: oklch(0.94 0.003 80);
+  --destructive: oklch(0.65 0.18 25);
+  --border: oklch(0.32 0.003 80);
+  --input: oklch(0.36 0.003 80);
+  --ring: oklch(0.65 0.003 80);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+  button, a, input, textarea { @apply outline-none; }
+  button:focus-visible, a:focus-visible {
+    @apply outline-1 outline-offset-2 outline-ring ring-0;
+  }
+  input:focus-visible, textarea:focus-visible {
+    @apply border-ring outline-none ring-0 ring-offset-0;
+  }
+  .react-flow__controls {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: none;
+  }
+  .react-flow__controls button {
+    background: var(--card);
+    color: var(--foreground);
+    border-bottom-color: var(--border);
+  }
+  .react-flow__controls button:hover {
+    background: var(--secondary);
+  }
+  .react-flow__controls button svg {
+    fill: currentColor;
+  }
+  .workflow-graph:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    background: var(--background);
+  }
+  .react-flow__minimap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+  }
+  .react-flow__attribution {
+    background: transparent;
+  }
+  .react-flow__attribution a {
+    color: var(--muted-foreground);
+  }
+}

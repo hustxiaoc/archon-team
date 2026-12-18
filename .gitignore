@@ -1,0 +1,9 @@
+/target
+/web/node_modules
+/web/dist
+/data
+/deploy/runtime
+/deploy/web-dist
+.env
+*.log
+.DS_Store

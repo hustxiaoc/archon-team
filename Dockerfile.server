@@ -1,0 +1,13 @@
+FROM rust:1.94-bookworm AS builder
+WORKDIR /app
+COPY Cargo.toml Cargo.lock rustfmt.toml rust-toolchain.toml ./
+COPY crates ./crates
+RUN cargo build --locked --release -p archon-team-server
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY --from=builder /app/target/release/archon-team-server /usr/local/bin/archon-team-server
+ENV BIND_ADDR=0.0.0.0:3200 ARTIFACT_DIR=/data/artifacts
+VOLUME ["/data"]
+EXPOSE 3200
+ENTRYPOINT ["archon-team-server"]
